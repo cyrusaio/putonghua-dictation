@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>普通話隨機詞語朗讀</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --warning: #d97706;
+      --warning-hover: #b45309;
+      --success: #059669;
+      --success-hover: #047857;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 8px 0 4px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.info {
+      border-color: #fde68a;
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--surface-soft);
+      resize: vertical;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .input-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .text-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .interval-panel {
+      grid-column: 1 / -1;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .interval-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .interval-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+    }
+
+    .mode-btn {
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+
+    .per-char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .interval-preview {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-hint {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    select,
+    input[type="number"] {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    select:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .interval-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .interval-control input[type="number"] {
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 40px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Player Display */
+    .player-stage {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .status-dot.speaking {
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+      animation: pulse 1.2s infinite;
+    }
+
+    .status-dot.waiting {
+      background: var(--success);
+    }
+
+    .status-dot.paused {
+      background: var(--warning);
+    }
+
+    .status-dot.finished {
+      background: var(--success);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+
+    .current-word {
+      font-size: clamp(1.8rem, 5vw, 2.75rem);
+      font-weight: 700;
+      min-height: 1.5em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      margin: 8px 0;
+      word-break: break-word;
+    }
+
+    .current-word.masked {
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      letter-spacing: 0.12em;
+    }
+
+    .sub-status {
+      min-height: 1.5em;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .countdown-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(37, 99, 235, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .countdown-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    /* Controls */
+    .controls-primary {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .controls-secondary {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    button {
+      font: inherit;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.08s, opacity 0.15s, border-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-lg {
+      padding: 11px 20px;
+      font-size: 0.98rem;
+      min-width: 118px;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.86rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #ffffff;
+    }
+
+    .btn-warning:hover:not(:disabled) {
+      background: var(--warning-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--success-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-hover);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: #cbd5e1;
+    }
+
+    /* Order preview */
+    details.order-panel {
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    details.order-panel summary {
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .order-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .order-item {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .order-item:hover {
+      border-color: var(--primary);
+    }
+
+    .order-item.done {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .order-item.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .shortcut-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    @media (max-width: 560px) {
+      .card {
+        padding: 16px;
+      }
+
+      .btn-lg {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>普通話隨機詞語朗讀</h1>
+      <p>貼上詞語清單，自動打亂次序並以瀏覽器內建普通話語音朗讀</p>
+    </header>
+
+    <div id="browserAlert" class="alert" role="alert"></div>
+
+    <!-- 詞語輸入 -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">1. 貼上詞語</h2>
+        <span id="wordCountBadge" class="badge">目前共 0 個詞語</span>
+      </div>
+      <textarea
+        id="wordsInput"
+        placeholder="請貼上詞語，每行一個，或以逗號（, ，）、頓號（、）、分號（; ；）分隔。&#10;例如：&#10;春暖花開&#10;勤學好問&#10;一舉兩得"
+      ></textarea>
+      <div class="input-footer">
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="splitBySpace" />
+            同時以空白分隔
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="dedupeWords" />
+            去除重複詞語
+          </label>
+        </div>
+        <div class="text-actions">
+          <button type="button" id="sampleBtn" class="btn-outline btn-sm">載入範例</button>
+          <button type="button" id="clearBtn" class="btn-outline btn-sm">清空</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 朗讀設定 -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">2. 朗讀設定</h2>
+        <button type="button" id="testVoiceBtn" class="btn-outline btn-sm">試聽發音</button>
+      </div>
+      <div class="settings-grid">
+        <div class="field">
+          <label for="voiceSelect">
+            普通話語音
+            <span id="voiceHint" class="field-hint">自動偵測中</span>
+          </label>
+          <select id="voiceSelect"></select>
+        </div>
+
+        <div class="field">
+          <label for="rateInput">
+            朗讀語速
+            <span id="rateValue" class="field-hint">0.9x</span>
+          </label>
+          <input type="range" id="rateInput" min="0.5" max="1.5" step="0.05" value="0.9" />
+        </div>
+
+        <div class="field">
+          <label for="repeatSelect">
+            每詞朗讀次數
+            <span class="field-hint">默書可設 2 次</span>
+          </label>
+          <select id="repeatSelect">
+            <option value="1" selected>讀 1 次</option>
+            <option value="2">讀 2 次</option>
+            <option value="3">讀 3 次</option>
+          </select>
+        </div>
+
+        <div class="interval-panel">
+          <div class="interval-header">
+            <span class="interval-title">詞語間隔設定</span>
+            <div class="mode-switch" role="tablist" aria-label="詞語間隔模式">
+              <button type="button" id="modeFixedBtn" class="mode-btn active" role="tab" aria-selected="true">固定秒數</button>
+              <button type="button" id="modePerCharBtn" class="mode-btn" role="tab" aria-selected="false">按詞語字數</button>
+            </div>
+          </div>
+
+          <!-- 固定秒數模式 -->
+          <div id="fixedIntervalGroup" class="field">
+            <label for="intervalInput">
+              每個詞語固定間隔
+              <span class="field-hint">0 - 60 秒</span>
+            </label>
+            <div class="interval-control">
+              <button type="button" id="intervalMinus" class="btn-outline btn-sm" aria-label="減少 1 秒">−1</button>
+              <input type="number" id="intervalInput" min="0" max="60" step="0.5" value="3" />
+              <button type="button" id="intervalPlus" class="btn-outline btn-sm" aria-label="增加 1 秒">+1</button>
+            </div>
+            <div class="quick-chips">
+              <button type="button" class="chip" data-interval="1">1 秒</button>
+              <button type="button" class="chip" data-interval="2">2 秒</button>
+              <button type="button" class="chip" data-interval="3">3 秒</button>
+              <button type="button" class="chip" data-interval="5">5 秒</button>
+              <button type="button" class="chip" data-interval="8">8 秒</button>
+            </div>
+          </div>
+
+          <!-- 按詞語字數模式 -->
+          <div id="perCharIntervalGroup" class="is-hidden" style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="per-char-grid">
+              <div class="field">
+                <label for="secondsPerCharInput">
+                  每個字間隔秒數
+                  <span class="field-hint">0.1 - 20 秒／字</span>
+                </label>
+                <div class="interval-control">
+                  <button type="button" id="perCharMinus" class="btn-outline btn-sm" aria-label="減少 0.5 秒">−0.5</button>
+                  <input type="number" id="secondsPerCharInput" min="0.1" max="20" step="0.1" value="1.5" />
+                  <button type="button" id="perCharPlus" class="btn-outline btn-sm" aria-label="增加 0.5 秒">+0.5</button>
+                </div>
+                <div class="quick-chips">
+                  <button type="button" class="chip" data-per-char="1">1 秒／字</button>
+                  <button type="button" class="chip" data-per-char="1.5">1.5 秒／字</button>
+                  <button type="button" class="chip" data-per-char="2">2 秒／字</button>
+                  <button type="button" class="chip" data-per-char="3">3 秒／字</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="baseBufferInput">
+                  額外緩衝秒數（可選）
+                  <span class="field-hint">0 - 30 秒</span>
+                </label>
+                <div class="interval-control">
+                  <button type="button" id="bufferMinus" class="btn-outline btn-sm" aria-label="減少 0.5 秒">−0.5</button>
+                  <input type="number" id="baseBufferInput" min="0" max="30" step="0.5" value="0" />
+                  <button type="button" id="bufferPlus" class="btn-outline btn-sm" aria-label="增加 0.5 秒">+0.5</button>
+                </div>
+                <div class="quick-chips">
+                  <button type="button" class="chip" data-buffer="0">0 秒</button>
+                  <button type="button" class="chip" data-buffer="0.5">0.5 秒</button>
+                  <button type="button" class="chip" data-buffer="1">1 秒</button>
+                  <button type="button" class="chip" data-buffer="2">2 秒</button>
+                </div>
+              </div>
+            </div>
+            <div id="perCharPreview" class="interval-preview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 播放控制 -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">3. 隨機朗讀控制</h2>
+        <label class="checkbox-label" style="font-size: 0.9rem; color: var(--text-muted);">
+          <input type="checkbox" id="hideWordToggle" />
+          隱藏目前詞語（默書模式）
+        </label>
+      </div>
+
+      <div class="player-stage">
+        <div class="status-row">
+          <span class="status-pill">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="statusText">準備就緒</span>
+          </span>
+          <span id="progressText">0 / 0</span>
+        </div>
+
+        <div id="currentWord" class="current-word">按下「開始朗讀」開始</div>
+        <div id="subStatus" class="sub-status">將自動打亂上方詞語次序</div>
+
+        <div class="progress-track" aria-label="整體進度">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div class="countdown-track" aria-label="間隔倒數">
+          <div id="countdownBar" class="countdown-bar"></div>
+        </div>
+      </div>
+
+      <div class="controls-primary">
+        <button type="button" id="startBtn" class="btn-primary btn-lg">開始朗讀（打亂）</button>
+        <button type="button" id="pauseBtn" class="btn-warning btn-lg" disabled>暫停</button>
+        <button type="button" id="resumeBtn" class="btn-success btn-lg" disabled>繼續</button>
+        <button type="button" id="stopBtn" class="btn-danger btn-lg" disabled>停止</button>
+      </div>
+
+      <div class="controls-secondary">
+        <button type="button" id="prevBtn" class="btn-outline btn-sm" disabled>上一個</button>
+        <button type="button" id="replayBtn" class="btn-outline btn-sm" disabled>重讀目前詞語</button>
+        <button type="button" id="nextBtn" class="btn-outline btn-sm" disabled>下一個</button>
+      </div>
+
+      <p class="shortcut-note">
+        提示：朗讀期間在非輸入框按 <kbd>Space</kbd> 可快速切換「暫停／繼續」
+      </p>
+
+      <details id="orderPanel" class="order-panel">
+        <summary>查看本次打亂後的詞語順序（核對答案）</summary>
+        <ol id="orderList" class="order-list"></ol>
+      </details>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "putonghua_random_reader_v1";
+      const SAMPLE_WORDS = [
+        "春天",
+        "蝴蝶",
+        "圖書館",
+        "春暖花開",
+        "勤學好問",
+        "一舉兩得",
+        "專心致志",
+        "持之以恆"
+      ].join("\n");
+
+      const synth = window.speechSynthesis;
+      const supportsSpeech = Boolean(synth && typeof SpeechSynthesisUtterance !== "undefined");
+
+      // DOM elements
+      const browserAlert = document.getElementById("browserAlert");
+      const wordsInput = document.getElementById("wordsInput");
+      const wordCountBadge = document.getElementById("wordCountBadge");
+      const splitBySpace = document.getElementById("splitBySpace");
+      const dedupeWords = document.getElementById("dedupeWords");
+      const sampleBtn = document.getElementById("sampleBtn");
+      const clearBtn = document.getElementById("clearBtn");
+
+      const voiceSelect = document.getElementById("voiceSelect");
+      const voiceHint = document.getElementById("voiceHint");
+      const testVoiceBtn = document.getElementById("testVoiceBtn");
+      const modeFixedBtn = document.getElementById("modeFixedBtn");
+      const modePerCharBtn = document.getElementById("modePerCharBtn");
+      const fixedIntervalGroup = document.getElementById("fixedIntervalGroup");
+      const perCharIntervalGroup = document.getElementById("perCharIntervalGroup");
+      const intervalInput = document.getElementById("intervalInput");
+      const intervalMinus = document.getElementById("intervalMinus");
+      const intervalPlus = document.getElementById("intervalPlus");
+      const secondsPerCharInput = document.getElementById("secondsPerCharInput");
+      const perCharMinus = document.getElementById("perCharMinus");
+      const perCharPlus = document.getElementById("perCharPlus");
+      const baseBufferInput = document.getElementById("baseBufferInput");
+      const bufferMinus = document.getElementById("bufferMinus");
+      const bufferPlus = document.getElementById("bufferPlus");
+      const perCharPreview = document.getElementById("perCharPreview");
+      const rateInput = document.getElementById("rateInput");
+      const rateValue = document.getElementById("rateValue");
+      const repeatSelect = document.getElementById("repeatSelect");
+      const hideWordToggle = document.getElementById("hideWordToggle");
+
+      const statusDot = document.getElementById("statusDot");
+      const statusText = document.getElementById("statusText");
+      const progressText = document.getElementById("progressText");
+      const currentWordEl = document.getElementById("currentWord");
+      const subStatusEl = document.getElementById("subStatus");
+      const progressBar = document.getElementById("progressBar");
+      const countdownBar = document.getElementById("countdownBar");
+
+      const startBtn = document.getElementById("startBtn");
+      const pauseBtn = document.getElementById("pauseBtn");
+      const resumeBtn = document.getElementById("resumeBtn");
+      const stopBtn = document.getElementById("stopBtn");
+      const prevBtn = document.getElementById("prevBtn");
+      const replayBtn = document.getElementById("replayBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      const orderPanel = document.getElementById("orderPanel");
+      const orderList = document.getElementById("orderList");
+
+      // App state
+      // status: "idle" | "speaking" | "waiting" | "paused" | "finished"
+      const state = {
+        status: "idle",
+        pausedFrom: null, // "speaking" | "waiting_repeat" | "waiting_next"
+        queue: [],
+        currentIndex: -1,
+        currentRepeat: 1,
+        sessionToken: 0,
+        waitTimerId: null,
+        countdownRafId: null,
+        waitNextStepType: null,
+        waitEndTime: 0,
+        waitTotalMs: 0,
+        remainingWaitMs: 0,
+        intervalMode: "fixed", // "fixed" | "per_char"
+        voices: [],
+        preferredVoiceURI: ""
+      };
+
+      function showAlert(message, type = "error") {
+        browserAlert.textContent = message;
+        browserAlert.className = "alert show" + (type === "info" ? " info" : "");
+      }
+
+      function hideAlert() {
+        browserAlert.className = "alert";
+        browserAlert.textContent = "";
+      }
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (typeof saved.words === "string") wordsInput.value = saved.words;
+          if (typeof saved.splitBySpace === "boolean") splitBySpace.checked = saved.splitBySpace;
+          if (typeof saved.dedupeWords === "boolean") dedupeWords.checked = saved.dedupeWords;
+          if (typeof saved.interval === "number" && !Number.isNaN(saved.interval)) {
+            intervalInput.value = String(clamp(saved.interval, 0, 60));
+          }
+          if (saved.intervalMode === "fixed" || saved.intervalMode === "per_char") {
+            state.intervalMode = saved.intervalMode;
+          }
+          if (typeof saved.secondsPerChar === "number" && !Number.isNaN(saved.secondsPerChar)) {
+            secondsPerCharInput.value = String(clamp(saved.secondsPerChar, 0.1, 20));
+          }
+          if (typeof saved.baseBuffer === "number" && !Number.isNaN(saved.baseBuffer)) {
+            baseBufferInput.value = String(clamp(saved.baseBuffer, 0, 30));
+          }
+          if (typeof saved.rate === "number" && !Number.isNaN(saved.rate)) {
+            rateInput.value = String(clamp(saved.rate, 0.5, 1.5));
+          }
+          if (saved.repeat && ["1", "2", "3"].includes(String(saved.repeat))) {
+            repeatSelect.value = String(saved.repeat);
+          }
+          if (typeof saved.hideWord === "boolean") hideWordToggle.checked = saved.hideWord;
+          if (typeof saved.voiceURI === "string") state.preferredVoiceURI = saved.voiceURI;
+        } catch (_) {
+          // Ignore storage errors in restricted contexts
+        }
+      }
+
+      function saveSettings() {
+        try {
+          const payload = {
+            words: wordsInput.value,
+            splitBySpace: splitBySpace.checked,
+            dedupeWords: dedupeWords.checked,
+            interval: getIntervalSeconds(),
+            intervalMode: state.intervalMode,
+            secondsPerChar: getSecondsPerChar(),
+            baseBuffer: getBaseBufferSeconds(),
+            rate: parseFloat(rateInput.value),
+            repeat: parseInt(repeatSelect.value, 10),
+            hideWord: hideWordToggle.checked,
+            voiceURI: voiceSelect.value || state.preferredVoiceURI
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (_) {
+          // Ignore storage errors
+        }
+      }
+
+      function clamp(num, min, max) {
+        return Math.min(max, Math.max(min, num));
+      }
+
+      function getIntervalSeconds() {
+        const parsed = parseFloat(intervalInput.value);
+        if (Number.isNaN(parsed)) return 3;
+        return clamp(Math.round(parsed * 10) / 10, 0, 60);
+      }
+
+      function getSecondsPerChar() {
+        const parsed = parseFloat(secondsPerCharInput.value);
+        if (Number.isNaN(parsed)) return 1.5;
+        return clamp(Math.round(parsed * 10) / 10, 0.1, 20);
+      }
+
+      function getBaseBufferSeconds() {
+        const parsed = parseFloat(baseBufferInput.value);
+        if (Number.isNaN(parsed)) return 0;
+        return clamp(Math.round(parsed * 10) / 10, 0, 30);
+      }
+
+      function countWordChars(word) {
+        if (!word) return 0;
+        // Strip whitespace and common Chinese/English punctuation when counting characters
+        const cleaned = word.replace(/[\s,，。、；;：:！!？?「」『』（）()《》〈〉【】\[\]"'“”‘’\-—…·]/g, "");
+        const chars = Array.from(cleaned || word.trim());
+        return chars.length;
+      }
+
+      function getIntervalSecondsForWord(word) {
+        if (state.intervalMode === "per_char") {
+          const charCount = countWordChars(word);
+          const total = charCount * getSecondsPerChar() + getBaseBufferSeconds();
+          return Math.round(total * 10) / 10;
+        }
+        return getIntervalSeconds();
+      }
+
+      function updateIntervalModeUI() {
+        const isPerChar = state.intervalMode === "per_char";
+        modeFixedBtn.classList.toggle("active", !isPerChar);
+        modeFixedBtn.setAttribute("aria-selected", String(!isPerChar));
+        modePerCharBtn.classList.toggle("active", isPerChar);
+        modePerCharBtn.setAttribute("aria-selected", String(isPerChar));
+        fixedIntervalGroup.classList.toggle("is-hidden", isPerChar);
+        perCharIntervalGroup.classList.toggle("is-hidden", !isPerChar);
+        updatePerCharPreview();
+      }
+
+      function updatePerCharPreview() {
+        const perChar = getSecondsPerChar();
+        const buffer = getBaseBufferSeconds();
+        const calc = (n) => (n * perChar + buffer).toFixed(1).replace(/\.0$/, "");
+        const formula = buffer > 0
+          ? `字數 × ${perChar} 秒 + ${buffer} 秒緩衝`
+          : `字數 × ${perChar} 秒`;
+        perCharPreview.textContent =
+          `計算公式（不含標點與空白）：${formula}　｜　例：2 字 = ${calc(2)} 秒、3 字 = ${calc(3)} 秒、4 字 = ${calc(4)} 秒`;
+      }
+
+      function getRepeatCount() {
+        return clamp(parseInt(repeatSelect.value, 10) || 1, 1, 3);
+      }
+
+      function parseWords() {
+        const raw = wordsInput.value.trim();
+        if (!raw) return [];
+        const pattern = splitBySpace.checked
+          ? /[\r\n,，、;；\t\s]+/
+          : /[\r\n,，、;；\t]+/;
+
+        let items = raw
+          .split(pattern)
+          .map((w) => w.trim())
+          .filter(Boolean);
+
+        if (dedupeWords.checked) {
+          const seen = new Set();
+          items = items.filter((word) => {
+            if (seen.has(word)) return false;
+            seen.add(word);
+            return true;
+          });
+        }
+        return items;
+      }
+
+      function updateWordCount() {
+        const words = parseWords();
+        wordCountBadge.textContent = `目前共 ${words.length} 個詞語`;
+      }
+
+      function shuffle(list) {
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      // Voice detection and prioritization for Mandarin (普通話)
+      function getVoiceScore(voice) {
+        const lang = (voice.lang || "").toLowerCase().replace("_", "-");
+        const name = (voice.name || "").toLowerCase();
+
+        // Exclude Cantonese / Hong Kong unless nothing else exists
+        const isCantonese =
+          lang.includes("zh-hk") ||
+          lang.includes("yue") ||
+          name.includes("cantonese") ||
+          name.includes("hong kong") ||
+          name.includes("粵") ||
+          name.includes("香港");
+
+        if (isCantonese) return 10;
+
+        if (lang === "zh-cn" || lang.startsWith("zh-cn-") || lang.includes("cmn-hans")) {
+          // Slight preference for natural / neural / Microsoft / Google voices
+          let score = 100;
+          if (name.includes("natural") || name.includes("online") || name.includes("google")) score += 10;
+          if (name.includes("xiaoxiao") || name.includes("yunxi") || name.includes("huihui") || name.includes("tingting")) score += 5;
+          return score;
+        }
+        if (lang === "zh-sg") return 85;
+        if (lang === "zh-tw" || lang.includes("cmn-hant")) return 75;
+        if (lang === "zh" || lang.startsWith("zh-") || lang.includes("cmn")) return 65;
+        if (name.includes("mandarin") || name.includes("putonghua") || name.includes("chinese") || name.includes("普通話") || name.includes("普通话")) {
+          return 60;
+        }
+        return 0;
+      }
+
+      function populateVoices() {
+        if (!supportsSpeech) return;
+        const allVoices = synth.getVoices() || [];
+        const scored = allVoices
+          .map((voice) => ({ voice, score: getVoiceScore(voice) }))
+          .filter((entry) => entry.score > 0)
+          .sort((a, b) => b.score - a.score || a.voice.name.localeCompare(b.voice.name));
+
+        state.voices = scored.map((entry) => entry.voice);
+        const currentSelection = voiceSelect.value || state.preferredVoiceURI;
+        voiceSelect.innerHTML = "";
+
+        if (state.voices.length === 0) {
+          const fallbackOpt = document.createElement("option");
+          fallbackOpt.value = "";
+          fallbackOpt.textContent = "瀏覽器預設普通話（zh-CN）";
+          voiceSelect.appendChild(fallbackOpt);
+          voiceHint.textContent = "使用系統預設 zh-CN";
+          if (allVoices.length > 0) {
+            showAlert("未偵測到獨立的普通話語音套件，將直接指定 zh-CN 嘗試朗讀。若無聲音，請確認系統已安裝中文語音。", "info");
+          }
+          return;
+        }
+
+        hideAlert();
+        let matchedSelection = false;
+        state.voices.forEach((voice) => {
+          const opt = document.createElement("option");
+          opt.value = voice.voiceURI;
+          opt.textContent = `${voice.name} (${voice.lang})`;
+          if (voice.voiceURI === currentSelection) {
+            opt.selected = true;
+            matchedSelection = true;
+          }
+          voiceSelect.appendChild(opt);
+        });
+
+        if (!matchedSelection) {
+          voiceSelect.selectedIndex = 0;
+        }
+
+        const mandarinCount = scored.filter((item) => item.score >= 60).length;
+        voiceHint.textContent = `找到 ${mandarinCount} 個普通話語音`;
+      }
+
+      function getSelectedVoice() {
+        const uri = voiceSelect.value;
+        if (!uri) return null;
+        return state.voices.find((v) => v.voiceURI === uri) || null;
+      }
+
+      function clearTimers() {
+        if (state.waitTimerId !== null) {
+          clearTimeout(state.waitTimerId);
+          state.waitTimerId = null;
+        }
+        if (state.countdownRafId !== null) {
+          cancelAnimationFrame(state.countdownRafId);
+          state.countdownRafId = null;
+        }
+      }
+
+      function cancelSpeech() {
+        if (supportsSpeech) {
+          try {
+            synth.cancel();
+          } catch (_) {
+            // Ignore
+          }
+        }
+      }
+
+      function renderOrderList() {
+        orderList.innerHTML = "";
+        if (state.queue.length === 0) return;
+
+        state.queue.forEach((word, index) => {
+          const li = document.createElement("li");
+          li.className = "order-item";
+          if (state.status === "finished" || index < state.currentIndex) {
+            li.classList.add("done");
+          } else if (index === state.currentIndex && state.status !== "idle") {
+            li.classList.add("active");
+          }
+          li.textContent = `${index + 1}. ${word}`;
+          li.title = "點擊從此詞語開始朗讀";
+          li.addEventListener("click", () => {
+            if (state.queue.length > 0) {
+              jumpToIndex(index);
+            }
+          });
+          orderList.appendChild(li);
+        });
+      }
+
+      function renderUI() {
+        const total = state.queue.length;
+        const currentPos = state.currentIndex >= 0 ? state.currentIndex + 1 : 0;
+        const activeWord =
+          state.currentIndex >= 0 && state.currentIndex < total
+            ? state.queue[state.currentIndex]
+            : "";
+
+        // Status indicator
+        statusDot.className = "status-dot";
+        if (state.status === "speaking") {
+          statusDot.classList.add("speaking");
+          statusText.textContent = "朗讀中";
+        } else if (state.status === "waiting") {
+          statusDot.classList.add("waiting");
+          statusText.textContent = "間隔等待中";
+        } else if (state.status === "paused") {
+          statusDot.classList.add("paused");
+          statusText.textContent = "已暫停";
+        } else if (state.status === "finished") {
+          statusDot.classList.add("finished");
+          statusText.textContent = "朗讀完成";
+        } else {
+          statusText.textContent = "準備就緒";
+        }
+
+        // Progress text & bar
+        if (total === 0) {
+          progressText.textContent = "0 / 0";
+          progressBar.style.width = "0%";
+        } else if (state.status === "finished") {
+          progressText.textContent = `${total} / ${total}`;
+          progressBar.style.width = "100%";
+        } else {
+          progressText.textContent = `${currentPos} / ${total}`;
+          progressBar.style.width = `${Math.round((currentPos / total) * 100)}%`;
+        }
+
+        // Main word display
+        currentWordEl.classList.remove("masked");
+        if (state.status === "idle") {
+          currentWordEl.textContent = "按下「開始朗讀」開始";
+          subStatusEl.textContent = "將自動打亂上方詞語次序";
+          countdownBar.style.width = "0%";
+        } else if (state.status === "finished") {
+          currentWordEl.textContent = "全部詞語已朗讀完畢";
+          subStatusEl.textContent = `共完成 ${total} 個詞語，可展開下方清單核對答案或重新打亂朗讀`;
+          countdownBar.style.width = "0%";
+        } else if (hideWordToggle.checked) {
+          currentWordEl.classList.add("masked");
+          currentWordEl.textContent = `第 ${currentPos} 個詞語（已隱藏）`;
+        } else {
+          currentWordEl.textContent = activeWord;
+        }
+
+        // Buttons availability
+        const isActiveSession =
+          state.status === "speaking" ||
+          state.status === "waiting" ||
+          state.status === "paused";
+
+        startBtn.disabled = !supportsSpeech;
+        startBtn.textContent = isActiveSession ? "重新打亂開始" : "開始朗讀（打亂）";
+        pauseBtn.disabled = !(state.status === "speaking" || state.status === "waiting");
+        resumeBtn.disabled = state.status !== "paused";
+        stopBtn.disabled = !isActiveSession;
+
+        prevBtn.disabled = !isActiveSession || state.currentIndex <= 0;
+        replayBtn.disabled = !isActiveSession || state.currentIndex < 0;
+        nextBtn.disabled = !isActiveSession || state.currentIndex >= total - 1;
+
+        renderOrderList();
+      }
+
+      function startCountdown(durationMs, nextStepType, token) {
+        clearTimers();
+
+        if (durationMs <= 0) {
+          if (nextStepType === "repeat") {
+            speakCurrentWord(token);
+          } else {
+            advanceToNextWord(token);
+          }
+          return;
+        }
+
+        state.status = "waiting";
+        state.pausedFrom = null;
+        state.waitNextStepType = nextStepType;
+        state.waitTotalMs = durationMs;
+        state.remainingWaitMs = durationMs;
+        state.waitEndTime = performance.now() + durationMs;
+        renderUI();
+
+        const initialSecText = (durationMs / 1000).toFixed(1);
+        const activeWord = state.queue[state.currentIndex] || "";
+        const charInfo =
+          nextStepType === "next" && state.intervalMode === "per_char" && !hideWordToggle.checked
+            ? `（${countWordChars(activeWord)} 字）`
+            : "";
+
+        subStatusEl.textContent =
+          nextStepType === "repeat"
+            ? `${initialSecText} 秒後再讀一次`
+            : `${initialSecText} 秒後朗讀下一個詞語${charInfo}`;
+        countdownBar.style.width = "100%";
+
+        const updateCountdownFrame = () => {
+          if (token !== state.sessionToken || state.status !== "waiting") return;
+          const remaining = Math.max(0, state.waitEndTime - performance.now());
+          state.remainingWaitMs = remaining;
+          const ratio = state.waitTotalMs > 0 ? remaining / state.waitTotalMs : 0;
+          countdownBar.style.width = `${Math.max(0, Math.min(100, ratio * 100))}%`;
+
+          const secText = (remaining / 1000).toFixed(1);
+          const liveCharInfo =
+            nextStepType === "next" && state.intervalMode === "per_char" && !hideWordToggle.checked
+              ? `（${countWordChars(activeWord)} 字）`
+              : "";
+          if (nextStepType === "repeat") {
+            subStatusEl.textContent = `${secText} 秒後再讀一次`;
+          } else {
+            subStatusEl.textContent = `${secText} 秒後朗讀下一個詞語${liveCharInfo}`;
+          }
+
+          if (remaining > 0) {
+            state.countdownRafId = requestAnimationFrame(updateCountdownFrame);
+          }
+        };
+
+        state.countdownRafId = requestAnimationFrame(updateCountdownFrame);
+
+        state.waitTimerId = setTimeout(() => {
+          if (token !== state.sessionToken || state.status !== "waiting") return;
+          clearTimers();
+          countdownBar.style.width = "0%";
+          if (nextStepType === "repeat") {
+            speakCurrentWord(token);
+          } else {
+            advanceToNextWord(token);
+          }
+        }, durationMs);
+      }
+
+      function advanceToNextWord(token) {
+        if (token !== state.sessionToken) return;
+        if (state.currentIndex + 1 >= state.queue.length) {
+          finishSession();
+          return;
+        }
+        state.currentIndex += 1;
+        state.currentRepeat = 1;
+        speakCurrentWord(token);
+      }
+
+      function speakCurrentWord(token) {
+        if (token !== state.sessionToken) return;
+        const word = state.queue[state.currentIndex];
+        if (!word) {
+          finishSession();
+          return;
+        }
+
+        clearTimers();
+        cancelSpeech();
+
+        const repeatTotal = getRepeatCount();
+        state.status = "speaking";
+        state.pausedFrom = null;
+        countdownBar.style.width = "0%";
+        renderUI();
+        subStatusEl.textContent =
+          repeatTotal > 1
+            ? `正在朗讀（第 ${state.currentRepeat} / ${repeatTotal} 次）`
+            : "正在朗讀...";
+
+        const utterance = new SpeechSynthesisUtterance(word);
+        const voice = getSelectedVoice();
+        if (voice) {
+          utterance.voice = voice;
+          utterance.lang = voice.lang || "zh-CN";
+        } else {
+          utterance.lang = "zh-CN";
+        }
+        utterance.rate = parseFloat(rateInput.value) || 0.9;
+        utterance.pitch = 1;
+
+        utterance.onend = () => {
+          if (token !== state.sessionToken || state.status !== "speaking") return;
+
+          if (state.currentRepeat < getRepeatCount()) {
+            state.currentRepeat += 1;
+            startCountdown(800, "repeat", token);
+            return;
+          }
+
+          if (state.currentIndex + 1 >= state.queue.length) {
+            finishSession();
+            return;
+          }
+
+          const intervalMs = Math.round(getIntervalSecondsForWord(word) * 1000);
+          startCountdown(intervalMs, "next", token);
+        };
+
+        utterance.onerror = (event) => {
+          if (token !== state.sessionToken) return;
+          // Ignore intentional cancellations triggered by pause/stop/jump
+          if (event && (event.error === "canceled" || event.error === "interrupted")) {
+            return;
+          }
+          showAlert(`朗讀時發生錯誤（${event ? event.error : "未知錯誤"}），請確認瀏覽器語音權限或切換語音後重試。`);
+          stopSession();
+        };
+
+        // Keep reference to prevent premature GC bug in some Chromium builds
+        window.__activeUtterance = utterance;
+        synth.speak(utterance);
+      }
+
+      function startSession() {
+        if (!supportsSpeech) return;
+        const words = parseWords();
+        if (words.length === 0) {
+          showAlert("請先在上方輸入框貼上至少一個詞語。", "info");
+          wordsInput.focus();
+          return;
+        }
+        hideAlert();
+        saveSettings();
+
+        state.sessionToken += 1;
+        const token = state.sessionToken;
+        clearTimers();
+        cancelSpeech();
+
+        state.queue = shuffle(words);
+        state.currentIndex = 0;
+        state.currentRepeat = 1;
+        state.remainingWaitMs = 0;
+
+        if (hideWordToggle.checked) {
+          orderPanel.open = false;
+        }
+
+        speakCurrentWord(token);
+      }
+
+      function pauseSession() {
+        if (state.status !== "speaking" && state.status !== "waiting") return;
+
+        const wasSpeaking = state.status === "speaking";
+        const wasWaitingRepeat =
+          state.status === "waiting" && state.waitNextStepType === "repeat";
+
+        if (state.status === "waiting") {
+          state.remainingWaitMs = Math.max(0, state.waitEndTime - performance.now());
+        }
+
+        // Bump token so canceled speech onend/onerror does not advance
+        state.sessionToken += 1;
+        clearTimers();
+        cancelSpeech();
+
+        state.status = "paused";
+        state.pausedFrom = wasSpeaking
+          ? "speaking"
+          : wasWaitingRepeat
+            ? "waiting_repeat"
+            : "waiting_next";
+
+        renderUI();
+        if (state.pausedFrom === "speaking") {
+          subStatusEl.textContent = "已暫停，按「繼續」將重新朗讀目前詞語";
+        } else {
+          const secText = (state.remainingWaitMs / 1000).toFixed(1);
+          subStatusEl.textContent = `已暫停（剩餘間隔 ${secText} 秒），按「繼續」恢復`;
+        }
+      }
+
+      function resumeSession() {
+        if (state.status !== "paused") return;
+
+        state.sessionToken += 1;
+        const token = state.sessionToken;
+        const resumeType = state.pausedFrom;
+        state.pausedFrom = null;
+
+        if (resumeType === "waiting_repeat") {
+          startCountdown(state.remainingWaitMs, "repeat", token);
+        } else if (resumeType === "waiting_next") {
+          startCountdown(state.remainingWaitMs, "next", token);
+        } else {
+          speakCurrentWord(token);
+        }
+      }
+
+      function stopSession() {
+        state.sessionToken += 1;
+        clearTimers();
+        cancelSpeech();
+
+        state.status = "idle";
+        state.pausedFrom = null;
+        state.currentIndex = -1;
+        state.currentRepeat = 1;
+        state.remainingWaitMs = 0;
+        countdownBar.style.width = "0%";
+        renderUI();
+      }
+
+      function finishSession() {
+        clearTimers();
+        state.status = "finished";
+        state.pausedFrom = null;
+        countdownBar.style.width = "0%";
+        renderUI();
+      }
+
+      function jumpToIndex(targetIndex) {
+        if (targetIndex < 0 || targetIndex >= state.queue.length) return;
+        state.sessionToken += 1;
+        const token = state.sessionToken;
+        clearTimers();
+        cancelSpeech();
+        state.currentIndex = targetIndex;
+        state.currentRepeat = 1;
+        speakCurrentWord(token);
+      }
+
+      function testVoice() {
+        if (!supportsSpeech) return;
+        if (state.status === "speaking" || state.status === "waiting") {
+          pauseSession();
+        } else {
+          cancelSpeech();
+        }
+        const utterance = new SpeechSynthesisUtterance("你好，這是普通話發音測試。");
+        const voice = getSelectedVoice();
+        if (voice) {
+          utterance.voice = voice;
+          utterance.lang = voice.lang || "zh-CN";
+        } else {
+          utterance.lang = "zh-CN";
+        }
+        utterance.rate = parseFloat(rateInput.value) || 0.9;
+        window.__testUtterance = utterance;
+        synth.speak(utterance);
+      }
+
+      // Event Listeners
+      wordsInput.addEventListener("input", () => {
+        updateWordCount();
+        saveSettings();
+      });
+
+      splitBySpace.addEventListener("change", () => {
+        updateWordCount();
+        saveSettings();
+      });
+
+      dedupeWords.addEventListener("change", () => {
+        updateWordCount();
+        saveSettings();
+      });
+
+      sampleBtn.addEventListener("click", () => {
+        wordsInput.value = SAMPLE_WORDS;
+        updateWordCount();
+        saveSettings();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        wordsInput.value = "";
+        updateWordCount();
+        saveSettings();
+        wordsInput.focus();
+      });
+
+      voiceSelect.addEventListener("change", () => {
+        state.preferredVoiceURI = voiceSelect.value;
+        saveSettings();
+      });
+
+      testVoiceBtn.addEventListener("click", testVoice);
+
+      modeFixedBtn.addEventListener("click", () => {
+        state.intervalMode = "fixed";
+        updateIntervalModeUI();
+        saveSettings();
+      });
+
+      modePerCharBtn.addEventListener("click", () => {
+        state.intervalMode = "per_char";
+        updateIntervalModeUI();
+        saveSettings();
+      });
+
+      intervalInput.addEventListener("change", () => {
+        intervalInput.value = String(getIntervalSeconds());
+        saveSettings();
+      });
+
+      intervalMinus.addEventListener("click", () => {
+        intervalInput.value = String(clamp(Math.round((getIntervalSeconds() - 1) * 10) / 10, 0, 60));
+        saveSettings();
+      });
+
+      intervalPlus.addEventListener("click", () => {
+        intervalInput.value = String(clamp(Math.round((getIntervalSeconds() + 1) * 10) / 10, 0, 60));
+        saveSettings();
+      });
+
+      document.querySelectorAll(".chip[data-interval]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          intervalInput.value = chip.getAttribute("data-interval");
+          saveSettings();
+        });
+      });
+
+      secondsPerCharInput.addEventListener("input", () => {
+        updatePerCharPreview();
+        saveSettings();
+      });
+
+      secondsPerCharInput.addEventListener("change", () => {
+        secondsPerCharInput.value = String(getSecondsPerChar());
+        updatePerCharPreview();
+        saveSettings();
+      });
+
+      perCharMinus.addEventListener("click", () => {
+        secondsPerCharInput.value = String(clamp(Math.round((getSecondsPerChar() - 0.5) * 10) / 10, 0.1, 20));
+        updatePerCharPreview();
+        saveSettings();
+      });
+
+      perCharPlus.addEventListener("click", () => {
+        secondsPerCharInput.value = String(clamp(Math.round((getSecondsPerChar() + 0.5) * 10) / 10, 0.1, 20));
+        updatePerCharPreview();
+        saveSettings();
+      });
+
+      document.querySelectorAll(".chip[data-per-char]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          secondsPerCharInput.value = chip.getAttribute("data-per-char");
+          updatePerCharPreview();
+          saveSettings();
+        });
+      });
+
+      baseBufferInput.addEventListener("input", () => {
+        updatePerCharPreview();
+        saveSettings();
+      });
+
+      baseBufferInput.addEventListener("change", () => {
+        baseBufferInput.value = String(getBaseBufferSeconds());
+        updatePerCharPreview();
+        saveSettings();
+      });
+
+      bufferMinus.addEventListener("click", () => {
+        baseBufferInput.value = String(clamp(Math.round((getBaseBufferSeconds() - 0.5) * 10) / 10, 0, 30));
+        updatePerCharPreview();
+        saveSettings();
+      });
+
+      bufferPlus.addEventListener("click", () => {
+        baseBufferInput.value = String(clamp(Math.round((getBaseBufferSeconds() + 0.5) * 10) / 10, 0, 30));
+        updatePerCharPreview();
+        saveSettings();
+      });
+
+      document.querySelectorAll(".chip[data-buffer]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          baseBufferInput.value = chip.getAttribute("data-buffer");
+          updatePerCharPreview();
+          saveSettings();
+        });
+      });
+
+      rateInput.addEventListener("input", () => {
+        rateValue.textContent = `${parseFloat(rateInput.value).toFixed(2).replace(/\.?0+$/, "")}x`;
+        saveSettings();
+      });
+
+      repeatSelect.addEventListener("change", saveSettings);
+
+      hideWordToggle.addEventListener("change", () => {
+        saveSettings();
+        renderUI();
+      });
+
+      startBtn.addEventListener("click", startSession);
+      pauseBtn.addEventListener("click", pauseSession);
+      resumeBtn.addEventListener("click", resumeSession);
+      stopBtn.addEventListener("click", stopSession);
+
+      prevBtn.addEventListener("click", () => {
+        if (state.currentIndex > 0) jumpToIndex(state.currentIndex - 1);
+      });
+
+      replayBtn.addEventListener("click", () => {
+        if (state.currentIndex >= 0) jumpToIndex(state.currentIndex);
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (state.currentIndex < state.queue.length - 1) jumpToIndex(state.currentIndex + 1);
+      });
+
+      // Spacebar shortcut for pause/resume when not typing
+      document.addEventListener("keydown", (event) => {
+        if (event.code !== "Space") return;
+        const tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (["TEXTAREA", "INPUT", "SELECT", "BUTTON"].includes(tag)) return;
+
+        if (state.status === "speaking" || state.status === "waiting") {
+          event.preventDefault();
+          pauseSession();
+        } else if (state.status === "paused") {
+          event.preventDefault();
+          resumeSession();
+        }
+      });
+
+      // Clean up speech when closing page
+      window.addEventListener("beforeunload", () => {
+        clearTimers();
+        cancelSpeech();
+      });
+
+      // Init
+      loadSettings();
+      updateIntervalModeUI();
+      rateValue.textContent = `${parseFloat(rateInput.value).toFixed(2).replace(/\.?0+$/, "")}x`;
+      updateWordCount();
+
+      if (!supportsSpeech) {
+        showAlert("此瀏覽器不支援 Web Speech API（speechSynthesis），建議改用最新版的 Chrome、Edge 或 Safari。");
+        voiceHint.textContent = "不支援語音合成";
+        testVoiceBtn.disabled = true;
+      } else {
+        populateVoices();
+        if (typeof synth.onvoiceschanged !== "undefined") {
+          synth.onvoiceschanged = populateVoices;
+        }
+        // Fallback retry for browsers that populate voices shortly after load
+        setTimeout(populateVoices, 400);
+      }
+
+      renderUI();
+    })();
+  </script>
+</body>
+</html>
